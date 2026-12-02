@@ -1,0 +1,734 @@
+/*
+ * Responsive safeguards shared by every authenticated SIBK page.
+ * Page-specific styles can still control the visual design; this file keeps
+ * tables, forms and modal dialogs usable on narrow screens.
+ */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.main-panel,
+.main-panel > .container,
+.main-panel .page-inner,
+.main-panel .card,
+.main-panel .card-body,
+.main-panel .dataTables_wrapper,
+.main-panel .row > [class*="col-"] {
+    min-width: 0;
+}
+
+.main-panel > .container {
+    width: 100%;
+    max-width: none;
+}
+
+/* Some legacy views repeat the layout container and page-inner elements. */
+.main-panel .page-inner > .container,
+.main-panel .page-inner > .container > .page-inner {
+    width: 100%;
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.main-panel img,
+.main-panel svg,
+.main-panel canvas {
+    max-width: 100%;
+}
+
+/* Tables stay full-sized and scroll inside their own region, not the page. */
+.sw-table-wrap,
+.table-responsive,
+.app-table-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 160, 171, 0.55) rgba(13, 92, 99, 0.08);
+}
+
+.sw-table-wrap::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar,
+.app-table-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.sw-table-wrap::-webkit-scrollbar-track,
+.table-responsive::-webkit-scrollbar-track,
+.app-table-scroll::-webkit-scrollbar-track {
+    background: rgba(13, 92, 99, 0.08);
+    border-radius: 999px;
+}
+
+.sw-table-wrap::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb,
+.app-table-scroll::-webkit-scrollbar-thumb {
+    background: rgba(20, 160, 171, 0.55);
+    border-radius: 999px;
+}
+
+.sw-table-wrap:focus-visible,
+.table-responsive:focus-visible,
+.app-table-scroll:focus-visible {
+    outline: 3px solid rgba(20, 160, 171, 0.25);
+    outline-offset: 2px;
+}
+
+.sw-table-wrap > table,
+.table-responsive > table,
+.app-table-scroll > table {
+    margin-bottom: 0;
+}
+
+.dataTables_wrapper {
+    width: 100%;
+    max-width: 100%;
+}
+
+.dataTables_wrapper .dataTables_paginate,
+.dataTables_wrapper .pagination {
+    max-width: 100%;
+}
+
+/* Long values must not force their card or form wider than the viewport. */
+.main-panel td,
+.main-panel th,
+.main-panel .alert,
+.main-panel .card,
+.main-panel .modal-content {
+    overflow-wrap: anywhere;
+}
+
+.main-panel .form-control,
+.main-panel .form-select,
+.main-panel textarea,
+.main-panel select,
+.main-panel .input-group,
+.main-panel .select2-container {
+    max-width: 100%;
+}
+
+.main-panel .select2-container {
+    width: 100% !important;
+}
+
+.main-panel textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.card-action,
+.modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-dialog-scrollable .modal-content,
+.sw-modal-modern .modal-content {
+    max-height: calc(100dvh - 1rem);
+}
+
+.sw-modal-modern .modal-content > form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: inherit;
+    overflow: hidden;
+}
+
+.sw-modal-modern .modal-header,
+.sw-modal-modern .modal-footer {
+    flex: 0 0 auto;
+}
+
+.modal-dialog-scrollable .modal-body,
+.sw-modal-modern .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+@media (max-width: 991.98px) {
+    .main-panel {
+        width: 100%;
+        min-height: 100dvh;
+    }
+
+    .main-panel > .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .main-panel > .container > .page-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .footer-modern {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .main-panel > .container > .page-inner {
+        padding: 82px 12px 20px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+    }
+
+    .page-header h1,
+    .page-header h2,
+    .page-header h3,
+    #swPage .sw-head h1 {
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .breadcrumbs,
+    #swPage .sw-breadcrumb {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .breadcrumbs > li,
+    #swPage .sw-breadcrumb > * {
+        flex: 0 0 auto;
+    }
+
+    .card-header,
+    .card-body,
+    .card-action {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .card-header .card-title {
+        font-size: 1rem;
+        line-height: 1.35;
+    }
+
+    /*
+     * Data tables become readable cards on phones. Labels are copied from
+     * their table headers by sibk-responsive.js.
+     */
+    .main-panel table.sibk-card-table,
+    .main-panel table.sibk-card-table tbody {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    .main-panel table.sibk-card-table thead {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+
+    .main-panel table.sibk-card-table tbody tr {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 0 14px !important;
+        border: 1px solid rgba(13, 92, 99, 0.12) !important;
+        border-radius: 14px !important;
+        background: #fff !important;
+        box-shadow: 0 5px 18px rgba(13, 92, 99, 0.07) !important;
+        overflow: hidden !important;
+    }
+
+    .main-panel table.sibk-card-table tbody td {
+        display: grid !important;
+        grid-template-columns: minmax(92px, 38%) minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: 44px !important;
+        padding: 11px 12px !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(13, 92, 99, 0.08) !important;
+        background: #fff !important;
+        color: #334155 !important;
+        font-size: 0.875rem !important;
+        line-height: 1.45 !important;
+        text-align: left !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .main-panel table.sibk-card-table tbody td:last-child {
+        border-bottom: 0 !important;
+    }
+
+    .main-panel table.sibk-card-table tbody td::before {
+        content: attr(data-label);
+        min-width: 0;
+        color: #0d5c63;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        line-height: 1.45;
+        text-transform: uppercase;
+    }
+
+    .main-panel table.sibk-card-table tbody td[data-label=""] {
+        grid-template-columns: 1fr !important;
+    }
+
+    .main-panel table.sibk-card-table tbody td[data-label=""]::before,
+    .main-panel table.sibk-card-table tbody td.dataTables_empty::before {
+        display: none;
+    }
+
+    .main-panel table.sibk-card-table tbody td.dataTables_empty {
+        display: block !important;
+        padding: 24px 16px !important;
+        text-align: center !important;
+    }
+
+    .main-panel table.sibk-card-table .sw-action-wrap,
+    .main-panel table.sibk-card-table td:last-child .d-flex {
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        min-width: 0;
+    }
+
+    /*
+     * Compact mobile records. Page-level styles set some tables to 860-900px;
+     * these more specific rules make sure card tables really fit the viewport.
+     */
+    #swPage .sw-table-wrap {
+        overflow: visible !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    #swPage .dataTables_wrapper {
+        padding: 0 !important;
+    }
+
+    #swPage .dataTables_wrapper > .row {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    #swPage .dataTables_wrapper > .row:first-child {
+        margin-bottom: 12px !important;
+        padding: 9px 12px;
+        border: 1px solid rgba(13, 92, 99, 0.1);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(13, 92, 99, 0.05);
+    }
+
+    #swPage table.sw-table.sibk-card-table,
+    #swPage table.sw-table.sibk-card-table tbody {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        border: 0 !important;
+        background: transparent !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody tr {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 0 12px !important;
+        border: 1px solid rgba(13, 92, 99, 0.13) !important;
+        border-radius: 14px !important;
+        background: #fff !important;
+        box-shadow: 0 5px 16px rgba(13, 92, 99, 0.07) !important;
+        overflow: hidden !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody td {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 5px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 0 !important;
+        padding: 10px 12px !important;
+        border: 0 !important;
+        border-bottom: 1px solid rgba(13, 92, 99, 0.07) !important;
+        background: #fff !important;
+        font-size: 0.8rem !important;
+        line-height: 1.4 !important;
+        text-align: left !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody td::before {
+        display: block;
+        width: 100%;
+        color: #0d5c63;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.045em;
+        line-height: 1.25;
+        text-transform: uppercase;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="No" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label=""]:not(.dataTables_empty) {
+        display: none !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Nama" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Nama Siswa" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Nama Lengkap" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Nama Pelanggaran" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Siswa" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Jenis Pelanggaran" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Jenis Konseling" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Keterangan" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Tindakan" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Hasil Monitoring" i],
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Aksi" i],
+    #swPage table.sw-table.sibk-card-table tbody td.dataTables_empty {
+        grid-column: 1 / -1 !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody td[data-label="Aksi" i] {
+        padding-top: 11px !important;
+        padding-bottom: 11px !important;
+        border-top: 1px solid rgba(13, 92, 99, 0.08) !important;
+        border-bottom: 0 !important;
+        background: #fbfefe !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table tbody td > *,
+    #swPage table.sw-table.sibk-card-table tbody td .sw-name,
+    #swPage table.sw-table.sibk-card-table tbody td .sw-subtext {
+        max-width: 100% !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table .sw-badge,
+    #swPage table.sw-table.sibk-card-table .sw-badge-soft,
+    #swPage table.sw-table.sibk-card-table .sw-badge-status,
+    #swPage table.sw-table.sibk-card-table .sw-badge-role,
+    #swPage table.sw-table.sibk-card-table .sw-badge-jk,
+    #swPage table.sw-table.sibk-card-table .sw-badge-wali {
+        width: auto !important;
+        max-width: 100% !important;
+        align-self: flex-start;
+        white-space: normal !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table .sw-action-wrap {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 7px !important;
+    }
+
+    #swPage table.sw-table.sibk-card-table .sw-action-wrap form {
+        margin: 0 !important;
+    }
+
+    .sw-table-wrap,
+    .table-responsive,
+    .app-table-scroll {
+        overflow-x: visible;
+    }
+
+    .dataTables_wrapper > .row {
+        row-gap: 10px;
+    }
+
+    .dataTables_wrapper > .row > [class*="col-"] {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+        text-align: center;
+    }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate {
+        float: none;
+        width: 100%;
+        text-align: center;
+    }
+
+    .dataTables_wrapper .dataTables_filter label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        flex: 1 1 auto;
+        width: 100% !important;
+        min-width: 0;
+        margin-left: 0 !important;
+    }
+
+    .dataTables_wrapper .pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 3px;
+    }
+
+    #swPage .sw-filter-bar {
+        align-items: stretch;
+    }
+
+    #swPage .sw-filter-bar > *,
+    #swPage .sw-filter-search,
+    #swPage .sw-filter-select,
+    #swPage .sw-filter-reset,
+    #swPage .sw-tahun {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+    }
+
+    #swPage .sw-filter-reset {
+        justify-content: center;
+    }
+
+    .modal-dialog,
+    .sw-modal-modern .modal-dialog {
+        width: auto;
+        height: calc(100dvh - 16px);
+        min-height: 0 !important;
+        max-width: calc(100% - 16px) !important;
+        max-height: calc(100dvh - 16px);
+        margin: 8px auto !important;
+    }
+
+    .sw-modal-modern .modal-content {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: 100% !important;
+        border-radius: 16px !important;
+    }
+
+    .sw-modal-modern .modal-content > form {
+        height: 100%;
+        max-height: 100%;
+    }
+
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .modal-title {
+        min-width: 0;
+        padding-right: 8px;
+        line-height: 1.35;
+    }
+
+    .modal-body .row {
+        row-gap: 4px;
+    }
+
+    .sw-modal-modern .modal-body {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        padding: 16px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sw-modal-modern .modal-header {
+        padding: 14px 16px !important;
+    }
+
+    .sw-modal-modern .modal-footer {
+        padding: 12px 16px !important;
+        background: #fff !important;
+        box-shadow: 0 -5px 18px rgba(13, 92, 99, 0.08);
+    }
+
+    .main-panel .form-control,
+    .main-panel .form-select,
+    .main-panel textarea,
+    .main-panel select,
+    .main-panel .select2-selection {
+        font-size: 16px !important;
+    }
+
+    .main-panel .form-label,
+    .main-panel .form-group > label,
+    .main-panel .form-check-label {
+        font-size: 14px;
+    }
+
+    .main-panel .form-group {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .form-check-group,
+    .main-panel .form-group .d-flex {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .main-panel > .container > .page-inner {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    #swPage .sw-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #swPage .sw-head > .btn,
+    #swPage .sw-head > button,
+    #swPage .sw-head > a,
+    #swPage .sw-btn-teal {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .card-action,
+    .modal-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .card-action > .btn,
+    .card-action > a,
+    .modal-footer > .btn,
+    .modal-footer > button,
+    .modal-footer > a,
+    .sw-modal-modern .modal-footer > button,
+    .sw-modal-modern .modal-footer > a {
+        width: 100%;
+        min-height: 44px;
+        margin: 0 !important;
+        justify-content: center;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .sw-modal-modern .modal-dialog {
+        max-width: calc(100% - 12px) !important;
+        height: calc(100dvh - 12px);
+        max-height: calc(100dvh - 12px);
+        margin: 6px auto !important;
+    }
+
+    .sw-modal-modern .modal-title {
+        font-size: 0.95rem !important;
+    }
+
+    /* Detail tables read better as label/value rows than as a wide table. */
+    .sw-detail-table,
+    .sw-detail-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .sw-detail-table tr {
+        display: grid;
+        grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.4fr);
+        width: 100%;
+    }
+
+    .sw-detail-table th,
+    .sw-detail-table td {
+        display: block;
+        width: auto !important;
+        min-width: 0;
+        padding: 12px 10px !important;
+        white-space: normal !important;
+    }
+
+    .header-dropdown,
+    .header-dropdown[style] {
+        position: fixed;
+        top: 70px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        min-width: 0 !important;
+        max-width: none;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .main-panel > .container > .page-inner {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .sw-detail-table tr {
+        grid-template-columns: 1fr;
+    }
+
+    .sw-detail-table th {
+        padding-bottom: 4px !important;
+    }
+
+    .sw-detail-table td {
+        padding-top: 4px !important;
+    }
+
+    .main-panel table.sibk-card-table tbody td {
+        grid-template-columns: 1fr !important;
+        gap: 4px !important;
+    }
+}

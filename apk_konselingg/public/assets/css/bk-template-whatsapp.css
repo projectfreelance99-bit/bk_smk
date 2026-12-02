@@ -1,0 +1,218 @@
+#templateWaPage {
+    --wa-green: #128c4a;
+    --wa-dark: #0d5c3b;
+    --wa-soft: #eaf8f0;
+    --wa-border: #dfe9e4;
+    --wa-text: #1a2a3a;
+    --wa-muted: #718078;
+    color: var(--wa-text);
+    padding: 4px 0 24px;
+}
+.wa-head {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+.wa-head h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+.wa-head p {
+    color: var(--wa-muted);
+    margin: 7px 0 0;
+}
+.wa-btn-primary,
+.wa-btn-light,
+.wa-btn-danger {
+    align-items: center;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.82rem;
+    font-weight: 600;
+    gap: 7px;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 15px;
+    text-decoration: none;
+}
+.wa-btn-primary {
+    background: linear-gradient(135deg, var(--wa-dark), var(--wa-green));
+    border: 0;
+    box-shadow: 0 7px 18px rgba(18, 140, 74, 0.22);
+    color: #fff;
+    min-height: 46px;
+}
+.wa-btn-light {
+    background: #fff;
+    border: 1px solid var(--wa-border);
+    color: var(--wa-text);
+}
+.wa-btn-danger {
+    background: #fff;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+.wa-info {
+    align-items: flex-start;
+    background: #fff;
+    border: 1px solid var(--wa-border);
+    border-left: 4px solid var(--wa-green);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(13, 92, 59, 0.07);
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px 22px;
+}
+.wa-info-icon {
+    align-items: center;
+    background: var(--wa-soft);
+    border-radius: 12px;
+    color: var(--wa-green);
+    display: flex;
+    flex: 0 0 44px;
+    height: 44px;
+    justify-content: center;
+}
+.wa-variable-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+.wa-variable {
+    background: var(--wa-soft);
+    border: 1px solid #c8ead6;
+    border-radius: 8px;
+    color: var(--wa-dark);
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 0.78rem;
+    padding: 6px 9px;
+}
+.wa-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wa-card {
+    background: #fff;
+    border: 1px solid var(--wa-border);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(13, 92, 59, 0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.wa-card-head {
+    align-items: center;
+    border-bottom: 1px solid var(--wa-border);
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 17px 20px;
+}
+.wa-card-title {
+    font-weight: 700;
+}
+.wa-default {
+    background: #fff4d6;
+    border-radius: 8px;
+    color: #8a5b00;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 9px;
+}
+.wa-preview {
+    color: #46544d;
+    flex: 1;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    max-height: 250px;
+    overflow: auto;
+    padding: 20px;
+    white-space: pre-wrap;
+}
+.wa-actions {
+    align-items: center;
+    background: #f8fbf9;
+    border-top: 1px solid var(--wa-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 20px;
+}
+.wa-actions form {
+    margin: 0;
+}
+.wa-empty {
+    background: #fff;
+    border: 1px dashed #b9cdc2;
+    border-radius: 16px;
+    color: var(--wa-muted);
+    grid-column: 1/-1;
+    padding: 55px 20px;
+    text-align: center;
+}
+.wa-empty i {
+    color: #25d366;
+    display: block;
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+.wa-empty strong {
+    color: var(--wa-text);
+    display: block;
+}
+.wa-template-modal .modal-content {
+    border: 1px solid var(--wa-border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+.wa-template-modal .modal-header,
+.wa-template-modal .modal-footer {
+    border-color: var(--wa-border);
+    padding: 18px 22px;
+}
+.wa-template-modal .modal-body {
+    padding: 24px 22px;
+}
+.wa-template-modal textarea {
+    min-height: 240px;
+    resize: vertical;
+}
+.wa-template-modal .form-control {
+    border: 1px solid var(--wa-border);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    padding: 11px 13px;
+}
+.wa-help {
+    color: var(--wa-muted);
+    font-size: 0.78rem;
+}
+@media (max-width: 768px) {
+    .wa-head h1 {
+        font-size: 1.5rem;
+    }
+    .wa-head .wa-btn-primary {
+        width: 100%;
+    }
+    .wa-grid {
+        grid-template-columns: 1fr;
+    }
+    .wa-info {
+        padding: 17px;
+    }
+    .wa-actions > * {
+        flex: 1;
+    }
+    .wa-actions form button {
+        width: 100%;
+    }
+}
